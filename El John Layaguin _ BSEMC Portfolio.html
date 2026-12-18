@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>El John Layaguin | BSEMC Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of El John Layaguin, a Bachelor of Science in Entertainment and Multimedia Computing student. Dark indigo and violet design with home, about, education, projects, resume and contact sections, plus login for users and administrators with a Portfolio Studio style dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#6366f1;--accent:#8b5cf6;--bg:#0b1020;--text:#e5e9f2;--surface:#121935;--surface2:#1a2244;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--muted:#94a3b8;--heading:#fff;--soft:rgba(99,102,241,.16);--ptext:#a5a8f8;--shadow:0 20px 50px -20px rgba(0,0,0,.6);--r:1rem;--nav:4.25rem;--bad:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f7f8fc;--text:#1f2937;--surface:#fff;--surface2:#f1f3f9;--line:rgba(15,23,42,.08);--line2:rgba(15,23,42,.16);--muted:#556070;--heading:#0b1020;--soft:rgba(99,102,241,.1);--ptext:#4338ca;--shadow:0 20px 45px -24px rgba(15,23,42,.28);--bad:#dc2626;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f7f8fc;--text:#1f2937;--surface:#fff;--surface2:#f1f3f9;--line:rgba(15,23,42,.08);--line2:rgba(15,23,42,.16);--muted:#556070;--heading:#0b1020;--soft:rgba(99,102,241,.1);--ptext:#4338ca;--shadow:0 20px 45px -24px rgba(15,23,42,.28);--bad:#dc2626;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + env(safe-area-inset-top,0px) + 8px)}
+body{background:var(--bg);color:var(--text);font:16px/1.7 'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:300}
+h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;line-height:1.2;letter-spacing:-.02em;color:var(--heading)}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:6px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;height:var(--nav);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;height:100%;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--heading)}
+.logo{width:2.25rem;height:2.25rem;border-radius:.7rem;display:grid;place-items:center;color:#fff;font-size:.85rem;background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:0 6px 18px -6px var(--primary)}
+nav ul{display:flex;gap:2px;list-style:none;padding:0}
+nav a{display:block;padding:7px 13px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.9rem;font-weight:500;transition:.2s}
+nav a:hover,nav a.on{color:var(--heading);background:var(--soft)}
+.tools{display:flex;gap:8px;align-items:center}
+.ib{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--line2);background:var(--surface);display:grid;place-items:center}
+.burger{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:.7rem 1.4rem;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:.92rem;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:0 10px 24px -10px var(--primary);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.o{background:transparent;box-shadow:none;border-color:var(--line2);color:var(--text)}.btn.sm{padding:.4rem .9rem;font-size:.82rem}.btn.d{background:transparent;box-shadow:none;border-color:var(--bad);color:var(--bad)}
+section{max-width:1120px;margin:auto;padding:90px 22px}
+.eyebrow{color:var(--ptext);font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:34px}
+#home{min-height:calc(100vh - var(--nav));display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;position:relative}
+#home::before{content:"";position:absolute;inset:-10% -20% auto auto;width:520px;height:520px;background:radial-gradient(circle,color-mix(in srgb,var(--primary) 30%,transparent),transparent 65%);z-index:-1;pointer-events:none}
+.pill{display:inline-block;padding:5px 14px;border-radius:999px;background:var(--soft);color:var(--ptext);border:1px solid var(--line2);font-size:.8rem;font-weight:600;margin-bottom:18px}
+h1{font-size:clamp(2.5rem,6.5vw,4.3rem)}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--primary),var(--accent),#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{color:var(--muted);font-size:1.1rem;margin:16px 0 22px;max-width:36em}
+.obj{border-left:3px solid var(--primary);padding:4px 0 4px 16px;margin-bottom:28px;max-width:38em}
+.obj b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ptext)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.avatar{aspect-ratio:1;max-width:330px;width:100%;margin:auto;border-radius:2rem;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center;font:700 6rem 'Space Grotesk',sans-serif;color:#fff;box-shadow:0 30px 70px -25px var(--primary);animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-16px) rotate(2deg)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.card p{color:var(--muted)}.card h3{font-size:1.15rem;margin:4px 0}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:5px 13px;border-radius:999px;background:var(--soft);color:var(--ptext);font-size:.8rem;font-weight:600}
+.tl{border-left:2px solid var(--line2);padding-left:26px;display:grid;gap:20px}
+.tl .card{position:relative}.tl .card::before{content:"";position:absolute;left:-35px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--primary);border:3px solid var(--bg)}
+.meta{color:var(--ptext);font-weight:600;font-size:.82rem}
+.thumb{height:130px;border-radius:.8rem;margin-bottom:14px;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center;font-size:2.4rem}
+.proj{transition:.25s}.proj:hover{transform:translateY(-6px);border-color:var(--primary)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:20px}.res ul{padding-left:18px;color:var(--muted);margin-top:8px}
+label{display:block;font-size:.82rem;font-weight:600;margin:0 0 6px}
+input,textarea,select{width:100%;padding:.7rem .9rem;border-radius:.7rem;border:1px solid var(--line2);background:var(--bg);color:var(--text);font:inherit;margin-bottom:14px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--primary);border-color:transparent}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px}
+.contact ul{list-style:none;padding:0;margin-top:18px;display:grid;gap:10px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:28px 22px calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:.88rem}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.avatar{animation:none}html{scroll-behavior:auto}}
+.mo{position:fixed;inset:0;z-index:400;display:none;place-items:center;background:rgba(2,6,23,.6);backdrop-filter:blur(4px);padding:20px}.mo.open{display:grid}
+.mb{width:100%;max-width:410px;background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);padding:26px;box-shadow:var(--shadow);max-height:90vh;overflow:auto}
+.tabs{display:flex;gap:4px;background:var(--bg);border-radius:999px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;padding:.5rem;border:0;border-radius:999px;background:transparent;font-weight:600;font-size:.88rem;color:var(--muted)}.tabs button.on{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff}
+.err{color:var(--bad);font-size:.85rem;min-height:1.3em;margin-top:8px}.hint{font-size:.78rem;color:var(--muted);margin-top:12px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);z-index:500;background:var(--heading);color:var(--bg);padding:.65rem 1.2rem;border-radius:999px;font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;transition:.3s}#toast.on{opacity:1;transform:translate(-50%,0)}
+.app{position:fixed;inset:0;z-index:100;display:none;background:var(--bg)}.app.open{display:flex}
+#side{width:16rem;flex-shrink:0;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);z-index:6}
+.sb{display:flex;align-items:center;gap:10px;padding:1.1rem;border-bottom:1px solid var(--line)}.sb b{display:block;line-height:1.2;color:var(--heading)}.sb small{color:var(--ptext);font-size:.75rem;font-weight:600}
+#sn{flex:1;padding:.75rem;display:grid;align-content:start;gap:4px;overflow:auto}
+#sn button{text-align:left;padding:.65rem .9rem;border:0;border-radius:.7rem;background:transparent;color:var(--muted);font-weight:500;position:relative;transition:.2s}
+#sn button:hover{background:var(--soft);color:var(--heading)}#sn button.on{background:var(--soft);color:var(--heading)}#sn button.on::before{content:"";position:absolute;left:0;top:20%;height:60%;width:3px;border-radius:2px;background:linear-gradient(var(--primary),var(--accent))}
+.sf{padding:.75rem;border-top:1px solid var(--line);display:grid;gap:8px}
+.sbk{display:none}
+.main{flex:1;min-width:0;overflow:auto}
+.top{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:12px;padding:calc(.8rem + env(safe-area-inset-top,0px)) 22px .8rem;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top h1{font-size:1.3rem;flex:1}.top span{color:var(--muted);font-size:.88rem}
+.ct{max-width:920px;padding:26px 22px 70px;margin:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:18px}
+.stat{color:var(--muted);font-size:.85rem}.stat b{display:block;font:700 2rem 'Space Grotesk',sans-serif;color:var(--ptext)}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.row>div:first-child{flex:1;min-width:200px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.rep{margin-top:10px;padding:10px 14px;border-radius:.7rem;background:var(--soft);font-size:.9rem}
+.badge{padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--soft);color:var(--ptext)}
+@media (max-width:1023px){.burger{display:grid}.app .burger{display:grid}#side{position:fixed;inset:0 auto 0 0;transform:translateX(-100%);transition:transform .28s}body.side #side{transform:none;box-shadow:0 0 60px rgba(0,0,0,.5)}.sbk{display:block;position:fixed;inset:0;z-index:5;background:rgba(2,6,23,.55);opacity:0;pointer-events:none;transition:.25s}body.side .sbk{opacity:1;pointer-events:auto}}
+@media (min-width:1024px){.app .burger{display:none}}
+@media (max-width:860px){.nb{display:none}.nb.open{display:block;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 22px}.nb.open ul{flex-direction:column}.mm{display:grid}#home,.two,.contact,.res{grid-template-columns:1fr}.avatar{max-width:200px;font-size:4rem;order:-1;margin:0}section{padding:64px 22px}}
+.mm{display:none}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.45;pointer-events:none;z-index:-1}
+.o1{width:30rem;height:30rem;top:-6rem;left:-10rem;background:color-mix(in srgb,var(--primary) 45%,transparent)}
+.o2{width:24rem;height:24rem;bottom:-4rem;right:-6rem;background:color-mix(in srgb,var(--accent) 40%,transparent)}
+.gl{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+.hello{color:var(--muted);font-size:1.05rem}
+.typed{font:500 clamp(1.15rem,2.4vw,1.6rem) 'Space Grotesk',sans-serif;color:var(--heading);margin-top:.9rem;min-height:2.2em}
+.cur{display:inline-block;width:2px;height:1.1em;background:var(--primary);margin-left:3px;vertical-align:-.15em;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.hstats{display:flex;gap:2.2rem;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--line);flex-wrap:wrap}.hstats b{display:block;font:700 1.6rem 'Space Grotesk',sans-serif;color:var(--heading)}.hstats div{color:var(--muted);font-size:.82rem}
+#education,#resume{background:color-mix(in srgb,var(--surface) 65%,var(--bg));box-shadow:0 0 0 100vmax color-mix(in srgb,var(--surface) 65%,var(--bg));clip-path:inset(0 -100vmax)}
+.nl{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:.8rem .9rem .3rem}
+.mo.lg{padding:env(safe-area-inset-top,0px) 0 0;background:var(--bg);backdrop-filter:none;place-items:stretch;overflow:auto}
+.mo.lg.open{display:grid;grid-template-columns:1fr}
+@media (min-width:960px){.mo.lg.open{grid-template-columns:1.05fr 1fr}.bp{display:flex}}
+.bp{display:none;position:relative;overflow:hidden;padding:3rem;flex-direction:column;justify-content:space-between;color:#e2e8f0;background:radial-gradient(60% 50% at 20% 15%,color-mix(in srgb,var(--primary) 45%,transparent),transparent 70%),radial-gradient(50% 45% at 85% 85%,color-mix(in srgb,var(--accent) 40%,transparent),transparent 70%),#0a1020;border-right:1px solid var(--line)}
+.bp::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+.bp>*{position:relative;z-index:1}
+.bt{display:flex;align-items:center;gap:.75rem;font-weight:600}
+.bp h2{font-size:2.1rem;color:#fff;max-width:26rem;margin:0}.bp h2 span{background:linear-gradient(90deg,#fff,#a5a8f8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bp p{color:#a8b3c7;margin-top:1rem;max-width:26rem;font-size:.95rem}
+.ft{list-style:none;padding:0;display:grid;gap:.8rem;margin-top:2rem;color:#cbd5e1;font-size:.9rem}
+.bf{color:#8b97ab;font-size:.8rem}
+.mo.lg .mb{max-width:25rem;margin:auto;background:transparent;border:0;box-shadow:none;padding:2rem 1.25rem;max-height:none;overflow:visible}
+.mb h2{font-size:1.6rem;margin:0}.sub{color:var(--muted);font-size:.9rem;margin:.3rem 0 1.4rem}
+.own{display:flex;align-items:center;gap:.75rem;margin-bottom:1.6rem}.ini{width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--primary),var(--accent))}.own small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3}
+.fld{margin-bottom:1rem}.fld label{font-weight:500}
+.iw{position:relative}.iw i{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);font-style:normal;font-size:.85rem;pointer-events:none;opacity:.7}
+.iw input{height:2.9rem;margin:0;padding:0 2.75rem 0 2.5rem;border-radius:.75rem}
+.tp{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);width:2.2rem;height:2.2rem;border:0;border-radius:.55rem;background:transparent}.tp:hover{background:var(--soft)}
+.caps{display:none;margin-top:.4rem;font-size:.75rem;color:#d97706}.caps.show{display:block}
+.rm{display:flex;justify-content:space-between;align-items:center;margin:.25rem 0 1.4rem;font-size:.82rem}.chk{display:inline-flex;align-items:center;gap:.5rem;margin:0;font-weight:400;cursor:pointer}.chk input{width:1rem;height:1rem;margin:0;accent-color:var(--primary)}.rm a{color:var(--ptext)}
+#lbtn,#fr .btn{height:2.9rem;border-radius:.75rem}
+.back{display:inline-block;margin-top:1.6rem;color:var(--muted);font-size:.85rem;text-decoration:none}.back:hover{color:var(--heading)}
+.sec{margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.75rem}
+.shake{animation:sk .45s}@keyframes sk{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.shake,.cur{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+ <a href="#home" class="brand"><span class="logo">EJ</span>Layaguin</a>
+ <nav class="nb" id="menu" aria-label="Main"><ul><li><a href="#home">Home</a></li><li><a href="#about">About Me</a></li><li><a href="#education">Education</a></li><li><a href="#projects">Project Work</a></li><li><a href="#resume">Resume</a></li><li><a href="#contact">Contact Me</a></li></ul></nav>
+ <div class="tools"><button class="ib" id="theme" aria-label="Toggle theme">◐</button><button class="btn sm" id="acct">Log in</button><button class="ib mm" id="mm" aria-label="Menu">☰</button></div>
+</div></header>
+<main>
+<section id="home"><div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div><div class="gl" aria-hidden="true"></div><div class="rv">
+ <p class="hello">Hi there, I’m</p>
+ <h1>El John <em>Layaguin</em></h1><p class="typed"><span id="typed"></span><i class="cur"></i></p>
+ <p class="role" id="roleT">Bachelor of Science in Entertainment and Multimedia Computing (BSEMC) student, blending creativity and code to build engaging digital experiences.</p>
+ <div class="obj"><b>Objective</b><span id="objT">To apply my skills in multimedia, design and programming in a growing organization, while continuing to learn, contribute to meaningful projects and develop into a well-rounded entertainment and multimedia computing professional.</span></div>
+ <div class="btns"><a class="btn" href="#projects">View My Work</a><a class="btn o" href="#contact">Contact Me</a></div><div class="hstats"><div><b id="sP">4</b>Projects</div><div><b>7+</b>Skills</div><div><b>BSEMC</b>Program</div></div></div>
+ <div class="avatar rv" aria-hidden="true">EJ</div></section>
+<section id="about"><p class="eyebrow">About Me</p><h2 class="rv">Creative mind, technical craft</h2>
+ <div class="two rv"><div class="card"><p>I’m a BSEMC student passionate about where technology meets entertainment. My studies cover game development, animation, interactive media and web technologies, and I enjoy turning ideas into polished, playable and visual experiences.</p><p style="margin-top:12px">I value teamwork, clean design and continuous improvement. Whether it’s a website, a game prototype or a motion piece, I aim to make work that looks good and works well.</p></div>
+ <div class="card"><h3>Skills &amp; Interests</h3><div class="chips"><span class="chip">HTML &amp; CSS</span><span class="chip">JavaScript</span><span class="chip">Game Development</span><span class="chip">2D/3D Animation</span><span class="chip">UI/UX Design</span><span class="chip">Video Editing</span><span class="chip">Graphic Design</span></div></div></div></section>
+<section id="education"><p class="eyebrow">Education</p><h2 class="rv">My academic journey</h2>
+ <div class="tl"><div class="card rv"><span class="meta">Present</span><h3>BS in Entertainment and Multimedia Computing</h3><p>Your University Name. Focus: game development, digital animation, multimedia systems and web development.</p></div>
+ <div class="card rv"><span class="meta">Year – Year</span><h3>Senior High School</h3><p>Your School Name. Strand/Track: add here.</p></div>
+ <div class="card rv"><span class="meta">Year – Year</span><h3>Junior High School</h3><p>Your School Name.</p></div></div></section>
+<section id="projects"><p class="eyebrow">Project Work</p><h2 class="rv">Selected projects</h2><div class="grid" id="pg"></div></section>
+<section id="resume"><p class="eyebrow">Resume</p><h2 class="rv">At a glance</h2>
+ <div class="res"><div class="card rv"><h3>Education</h3><ul><li>BS in Entertainment and Multimedia Computing (ongoing)</li><li>Senior High School graduate</li></ul></div>
+ <div class="card rv"><h3>Technical Skills</h3><ul><li>HTML, CSS, JavaScript</li><li>Game and interactive media</li><li>Animation and video editing</li><li>UI/UX and graphic design</li></ul></div>
+ <div class="card rv"><h3>Experience</h3><ul><li>Academic and group projects in multimedia and web</li><li>Add internships, organizations or freelance work</li></ul></div>
+ <div class="card rv"><h3>Soft Skills</h3><ul><li>Creativity and problem solving</li><li>Collaboration and communication</li><li>Time management</li></ul></div></div></section>
+<section id="contact"><p class="eyebrow">Contact Me</p><h2 class="rv">Let’s work together</h2>
+ <div class="contact rv"><div><p style="color:var(--muted)">Have a project or an opportunity? Send a message. Logged-in users can also read my replies in their dashboard.</p><ul><li>📍 Philippines</li><li>✉️ <span id="mailT">youremail@example.com</span></li></ul></div>
+ <form id="cf" class="card" novalidate><label for="cn">Name</label><input id="cn"><label for="ce">Email</label><input id="ce" type="email"><label for="cm">Message</label><textarea id="cm" rows="4"></textarea><button class="btn" type="submit">Send Message</button><p class="err" id="cerr" role="status"></p></form></div></section>
+</main>
+<footer>© <span id="yr"></span> El John Layaguin. All rights reserved.</footer>
+
+<div class="mo lg" id="auth"><aside class="bp" aria-hidden="true"><div class="bt"><span class="logo">EJ</span>Layaguin Portfolio</div><div><h2>Welcome to my <span>creative space.</span></h2><p>Sign in to message me, follow my replies and manage your account. Administrators manage the whole portfolio.</p><ul class="ft"><li>▣ Browse and manage projects</li><li>✉ Send messages and read replies</li><li>🛡 Protected sign-in with lockout on repeated failures</li></ul></div><div class="bf">© El John Layaguin</div></aside><div class="mb">
+ <div class="own"><span class="ini">E</span><div><small>Portfolio account</small><strong>El John Layaguin</strong></div></div><h2 id="lh">Welcome back</h2><p class="sub" id="ls">Sign in to your user account.</p><div class="tabs"><button data-m="user" class="on">User Login</button><button data-m="admin">Admin Login</button><button data-m="reg">Register</button></div>
+ <form id="fl" novalidate><div class="fld"><label for="le">Email</label><div class="iw"><i>✉</i><input id="le" type="email" autocomplete="username" placeholder="you@example.com"></div></div><div class="fld"><label for="lp">Password</label><div class="iw"><i>🔒</i><input id="lp" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="tp" data-pw="lp" aria-label="Show password">👁</button></div><p class="caps" id="caps">⚠ Caps Lock is on</p></div><div class="rm"><label class="chk"><input type="checkbox" id="rem">Remember me</label><a href="#" id="tr">Create account</a></div><button class="btn" id="lbtn" style="width:100%" type="submit">Log in as User</button></form>
+ <form id="fr" hidden novalidate><label for="rn">Full name</label><input id="rn"><label for="re">Email</label><input id="re" type="email"><label for="rp">Password (min. 6)</label><input id="rp" type="password" autocomplete="new-password"><button class="btn" style="width:100%" type="submit">Create user account</button></form>
+ <p class="err" id="aerr"></p><p class="hint" id="dh" hidden>Demo administrator: admin@portfolio.local / admin123</p><a class="back" href="#" id="ac">← Back to site</a><p class="sec">🛡 Sign-in is protected: 5 failed attempts lock the form for 30 seconds. New registrations are always users.</p>
+</div></div>
+<div class="mo" id="cfm"><div class="mb"><h3>Please confirm</h3><p id="cft" style="margin:10px 0 18px;color:var(--muted)"></p><div class="acts"><button class="btn d" id="cfy">Yes, continue</button><button class="btn o" id="cfn">Cancel</button></div></div></div>
+<div id="toast" role="status"></div>
+
+<div class="app" id="app">
+ <aside id="side"><div class="sb"><span class="logo">EJ</span><div><b>Portfolio Studio</b><small id="rt"></small></div></div><nav id="sn"></nav>
+  <div class="sf"><a class="btn o sm" href="#home">← View site</a><button class="btn d sm" data-a="logout">Log out</button></div></aside>
+ <div class="sbk" id="sbk"></div>
+ <div class="main"><div class="top"><button class="ib burger" id="bg" aria-label="Menu">☰</button><h1 id="ttl"></h1><span id="who"></span></div><div class="ct" id="ct"></div></div>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},root=document.documentElement,B=document.body;
+function rd(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}}
+function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+async function sha(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+var DEF={role:$('roleT').textContent,obj:$('objT').textContent,email:'youremail@example.com',projects:[
+{i:'🎮',t:'2D Game Prototype',d:'A playable class project covering mechanics, level design and art.',g:'Game Dev, Design'},
+{i:'🌐',t:'Responsive Website',d:'A multi-page website built with pure HTML, CSS and JavaScript.',g:'HTML, CSS, JS'},
+{i:'🎬',t:'Animated Short',d:'A short motion piece with original characters, storyboard and edit.',g:'Animation, Editing'},
+{i:'📱',t:'App UI Concept',d:'A mobile interface design with user flows and clickable mockups.',g:'UI/UX, Prototype'}]};
+var D=Object.assign(JSON.parse(JSON.stringify(DEF)),rd('ejp-data',{})),U=rd('ejp-users',[]),M=rd('ejp-msgs',[]),me=null,tab='overview',exp=0,cfn=null,tt;
+var ready=(async function(){if(!U.some(function(u){return u.role==='admin'})){U.push({id:1,name:'Administrator',email:'admin@portfolio.local',role:'admin',pw:await sha('admin123')});wr('ejp-users',U)}})();
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2600)}
+function ask(t,f){cfn=f;$('cft').textContent=t;$('cfm').classList.add('open')}
+$('cfy').onclick=function(){$('cfm').classList.remove('open');if(cfn)cfn()};$('cfn').onclick=function(){$('cfm').classList.remove('open')};
+function apply(){
+ $('roleT').textContent=D.role;$('objT').textContent=D.obj;$('mailT').textContent=D.email;$('sP').textContent=D.projects.length;
+ $('pg').innerHTML=D.projects.map(function(p){return '<article class="card proj rv in"><div class="thumb">'+esc(p.i)+'</div><h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p><div class="chips">'+String(p.g).split(',').filter(function(x){return x.trim()}).map(function(x){return '<span class="chip">'+esc(x.trim())+'</span>'}).join('')+'</div></article>'}).join('')}
+/* theme, nav, reveal */
+try{var th=localStorage.getItem('theme');if(th)root.setAttribute('data-theme',th)}catch(e){}
+$('theme').onclick=function(){var d=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&!matchMedia('(prefers-color-scheme:light)').matches),n=d?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}};
+$('mm').onclick=function(){$('menu').classList.toggle('open')};$('menu').onclick=function(e){if(e.target.tagName==='A')$('menu').classList.remove('open')};
+$('yr').textContent=new Date().getFullYear();
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+var lk=document.querySelectorAll('#menu a'),so=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)lk.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+x.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(function(s){so.observe(s)});
+/* auth */
+function isA(){return me&&me.role==='admin'}
+function nav(){$('acct').textContent=me?'Dashboard':'Log in'}
+var lm='user';function openAuth(){$('aerr').textContent='';$('auth').classList.add('open')}
+$('acct').onclick=function(){if(me)location.hash='#dashboard';else openAuth()};
+$('ac').onclick=function(e){e.preventDefault();$('auth').classList.remove('open')};
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});lm=b.dataset.m;$('fl').hidden=lm==='reg';$('fr').hidden=lm!=='reg';$('aerr').textContent='';$('lbtn').textContent=lm==='admin'?'Log in as Administrator':'Log in as User';$('dh').hidden=lm!=='admin';$('lh').textContent=lm==='reg'?'Create your account':'Welcome back';$('ls').textContent=lm==='admin'?'Sign in to manage the portfolio.':lm==='reg'?'Register a user account to send messages.':'Sign in to your user account.'}});
+function enter(u){me=u;try{(($('rem')&&$('rem').checked)?localStorage:sessionStorage).setItem('ejp-s',u.id)}catch(e){}$('auth').classList.remove('open');nav();tab='overview';toast('Welcome, '+u.name+'!');if(location.hash==='#dashboard')route();else location.hash='#dashboard'}
+function logout(){me=null;try{sessionStorage.removeItem('ejp-s');localStorage.removeItem('ejp-s')}catch(e){}nav();B.classList.remove('side');toast('Logged out.');if(location.hash==='#home')route();else location.hash='#home'}
+$('fl').onsubmit=async function(e){e.preventDefault();await ready;var lc=rd('ejp-lock',{n:0,t:0});if(Date.now()<lc.t){$('aerr').textContent='Too many attempts. Try again in '+Math.ceil((lc.t-Date.now())/1000)+' seconds.';return}var em=$('le').value.trim().toLowerCase(),h=await sha($('lp').value),u=U.find(function(x){return x.email===em&&x.pw===h});if(!u){lc.n++;if(lc.n>=5)lc={n:0,t:Date.now()+30000};wr('ejp-lock',lc);$('aerr').textContent=lc.t>Date.now()?'Too many failed attempts. Locked for 30 seconds.':'Incorrect email or password.';var mb=$('auth').querySelector('.mb');mb.classList.remove('shake');void mb.offsetWidth;mb.classList.add('shake');return}wr('ejp-lock',{n:0,t:0});if(lm==='admin'&&u.role!=='admin'){$('aerr').textContent='This account is not an administrator. Use User Login.';return}if(lm==='user'&&u.role==='admin'){$('aerr').textContent='Administrators must use the Admin Login tab.';return}$('lp').value='';enter(u)};
+$('fr').onsubmit=async function(e){e.preventDefault();await ready;var n=$('rn').value.trim(),em=$('re').value.trim().toLowerCase(),p=$('rp').value,er=$('aerr');
+ if(!n||!/^\S+@\S+\.\S+$/.test(em))return er.textContent='Enter your name and a valid email.';if(p.length<6)return er.textContent='Password must be at least 6 characters.';
+ if(U.some(function(x){return x.email===em}))return er.textContent='That email is already registered.';
+ var u={id:Date.now(),name:n,email:em,role:'user',pw:await sha(p)};U.push(u);wr('ejp-users',U);$('rp').value='';enter(u)};
+document.querySelectorAll('.tp').forEach(function(b){b.onclick=function(){var i=$(b.dataset.pw),h=i.type==='password';i.type=h?'text':'password';b.setAttribute('aria-label',h?'Hide password':'Show password');b.textContent=h?'🙈':'👁'}});
+$('lp').addEventListener('keyup',function(e){$('caps').classList.toggle('show',!!(e.getModifierState&&e.getModifierState('CapsLock')))});
+$('tr').onclick=function(e){e.preventDefault();document.querySelector('.tabs [data-m=reg]').click()};
+(function(){var R=['BSEMC Student','Multimedia Enthusiast','Web Developer','Game & Animation Creator'],t=$('typed'),i=0,j=0,del=0;if(matchMedia('(prefers-reduced-motion:reduce)').matches){t.textContent=R.join(' · ');return}
+function tick(){var w=R[i];t.textContent=w.slice(0,j);if(!del&&j===w.length){del=1;return setTimeout(tick,1400)}if(del&&j===0){del=0;i=(i+1)%R.length}j+=del?-1:1;setTimeout(tick,del?40:80)}tick()})();
+/* contact */
+$('cf').onsubmit=function(e){e.preventDefault();var n=$('cn').value.trim(),em=$('ce').value.trim(),t=$('cm').value.trim(),er=$('cerr');
+ if(!n||!t||!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Please fill in all fields with a valid email.';return}
+ M.unshift({id:Date.now(),uid:me?me.id:0,name:n,email:em,text:t,date:new Date().toLocaleString(),read:0,reply:''});wr('ejp-msgs',M);er.textContent='';$('cm').value='';toast('Message sent!')};
+/* dashboard */
+var ADM=[['overview','▦ Overview'],['profile','☺ Profile'],['projects','▣ Projects'],['messages','✉ Messages'],['users','♟ Users'],['settings','⚙ Settings']],USR=[['overview','▦ Overview'],['account','☺ My Account'],['messages','✉ Messages']];
+function stat(n,l){return '<div class="card stat"><b>'+n+'</b>'+l+'</div>'}
+function render(){
+ var m=isA()?ADM:USR,h='',mine=M.filter(function(x){return x.uid===me.id});
+ if(!m.some(function(x){return x[0]===tab}))tab='overview';
+ $('rt').textContent=isA()?'Administrator':'User';$('who').textContent=me.name;
+ var G={overview:'Main',profile:'Content',projects:'Content',messages:'Inbox',users:'Manage',settings:'System',account:'Account'},gp='';$('sn').innerHTML=m.map(function(x){var l=G[x[0]]!==gp?'<p class="nl">'+(gp=G[x[0]])+'</p>':'';return l+'<button data-t="'+x[0]+'" class="'+(x[0]===tab?'on':'')+'">'+x[1]+'</button>'}).join('');
+ $('ttl').textContent=m.find(function(x){return x[0]===tab})[1].slice(2);
+ if(tab==='overview'){
+  h=isA()?'<div class="stats">'+stat(D.projects.length,'Projects')+stat(U.length,'Users')+stat(M.length,'Messages')+stat(M.filter(function(x){return !x.read}).length,'Unread')+'</div><div class="card"><h3>Latest message</h3><p>'+(M[0]?esc(M[0].name)+': '+esc(M[0].text):'No messages yet.')+'</p></div>'
+  :'<div class="stats">'+stat(mine.length,'Messages sent')+stat(mine.filter(function(x){return x.reply}).length,'Replies')+'</div><div class="card"><h3>Welcome, '+esc(me.name)+' 👋</h3><p>You’re signed in as a user. Send me a message from the Messages tab and read my replies here.</p></div>';
+ }else if(tab==='profile'){
+  h='<div class="card"><label for="f1">Title / tagline</label><textarea id="f1" rows="3">'+esc(D.role)+'</textarea><label for="f2">Objective</label><textarea id="f2" rows="4">'+esc(D.obj)+'</textarea><label for="f3">Contact email</label><input id="f3" value="'+esc(D.email)+'"><button class="btn" data-a="sp">Save changes</button></div>';
+ }else if(tab==='projects'){
+  h='<div class="card" style="margin-bottom:18px"><h3>Add project</h3><label for="p1">Title</label><input id="p1"><label for="p2">Emoji</label><input id="p2" value="🚀"><label for="p3">Description</label><textarea id="p3" rows="3"></textarea><label for="p4">Tags (comma separated)</label><input id="p4"><button class="btn" data-a="ap">Add project</button></div>'+D.projects.map(function(p,i){return '<div class="card row"><div><b>'+esc(p.i)+' '+esc(p.t)+'</b><p>'+esc(p.d)+'</p></div><button class="btn d sm" data-a="dp" data-i="'+i+'">Delete</button></div>'}).join('');
+ }else if(tab==='messages'&&isA()){
+  h=M.length?M.map(function(x){return '<div class="card" style="margin-bottom:14px;'+(x.read?'opacity:.75':'')+'"><div class="row" style="margin:0"><div><b>'+esc(x.name)+'</b> <span class="badge">'+(x.uid?'User':'Guest')+'</span><br><span class="meta">'+esc(x.email)+' · '+esc(x.date)+'</span></div><div class="acts"><button class="btn o sm" data-a="rm" data-i="'+x.id+'">'+(x.read?'Mark unread':'Mark read')+'</button><button class="btn d sm" data-a="dm" data-i="'+x.id+'">Delete</button></div></div><p style="margin:8px 0">'+esc(x.text)+'</p>'+(x.reply?'<div class="rep"><b>Your reply</b> · '+esc(x.rdate)+'<br>'+esc(x.reply)+'</div>':'')+'<textarea id="r'+x.id+'" rows="2" placeholder="Write a reply…" style="margin:10px 0"></textarea><button class="btn sm" data-a="rp" data-i="'+x.id+'">Send reply</button></div>'}).join(''):'<div class="card"><p>No messages yet.</p></div>';
+ }else if(tab==='messages'){
+  h='<div class="card" style="margin-bottom:18px"><h3>New message</h3><label for="um">Message to El John</label><textarea id="um" rows="3"></textarea><button class="btn" data-a="um">Send</button></div>'+(mine.length?mine.map(function(x){return '<div class="card" style="margin-bottom:12px"><span class="meta">'+esc(x.date)+'</span><p style="color:var(--text)">'+esc(x.text)+'</p>'+(x.reply?'<div class="rep"><b>Reply</b> · '+esc(x.rdate)+'<br>'+esc(x.reply)+'</div>':'<p style="margin-top:6px;font-size:.85rem">Awaiting reply…</p>')+'</div>'}).join(''):'<div class="card"><p>You haven’t sent any messages yet.</p></div>');
+ }else if(tab==='users'){
+  h=U.map(function(u){return '<div class="card row"><div><b>'+esc(u.name)+'</b> '+(u.id===me.id?'<span class="badge">You</span>':'')+'<br><span class="meta">'+esc(u.email)+'</span></div><div class="acts"><select data-a="role" data-i="'+u.id+'" style="width:auto;margin:0"><option value="user"'+(u.role==='user'?' selected':'')+'>User</option><option value="admin"'+(u.role==='admin'?' selected':'')+'>Administrator</option></select>'+(u.id===me.id?'':'<button class="btn d sm" data-a="du" data-i="'+u.id+'">Delete</button>')+'</div></div>'}).join('');
+ }else if(tab==='account'){
+  h='<div class="card"><label for="a1">Full name</label><input id="a1" value="'+esc(me.name)+'"><label for="a2">Email</label><input id="a2" value="'+esc(me.email)+'" readonly><label for="np">New password (optional, min. 6)</label><input id="np" type="password" autocomplete="new-password"><button class="btn" data-a="sa">Save account</button></div>';
+ }else{
+  h='<div class="card" style="margin-bottom:18px"><h3>Change my password</h3><label for="np">New password (min. 6)</label><input id="np" type="password" autocomplete="new-password"><button class="btn" data-a="sa">Update</button></div><div class="card"><h3>Data</h3><p>Everything is stored in this browser only.</p><div class="acts" style="margin-top:12px"><button class="btn o sm" data-a="ex">'+(exp?'Hide export':'Export site data')+'</button><button class="btn d sm" data-a="rs">Reset site &amp; messages</button></div>'+(exp?'<textarea rows="8" readonly style="margin-top:12px">'+esc(JSON.stringify({site:D,messages:M},null,1))+'</textarea>':'')+'</div>';
+ }
+ $('ct').innerHTML=h}
+async function act(b){
+ var a=b.dataset.a,i=+b.dataset.i,v=b.value;
+ if(a==='logout')return logout();
+ if(a==='sp'){D.role=$('f1').value;D.obj=$('f2').value;D.email=$('f3').value.trim();wr('ejp-data',D);apply();toast('Profile saved. Site updated.')}
+ else if(a==='ap'){var t=$('p1').value.trim();if(!t)return toast('Please enter a title.');D.projects.push({i:$('p2').value||'🚀',t:t,d:$('p3').value.trim(),g:$('p4').value});wr('ejp-data',D);apply();toast('Project added.')}
+ else if(a==='dp')return ask('Delete this project?',function(){D.projects.splice(i,1);wr('ejp-data',D);apply();render();toast('Project deleted.')});
+ else if(a==='rm'){var x=M.find(function(q){return q.id===i});x.read=x.read?0:1;wr('ejp-msgs',M)}
+ else if(a==='dm')return ask('Delete this message?',function(){M=M.filter(function(q){return q.id!==i});wr('ejp-msgs',M);render();toast('Message deleted.')});
+ else if(a==='rp'){var r=$('r'+i).value.trim();if(!r)return toast('Write a reply first.');var y=M.find(function(q){return q.id===i});y.reply=r;y.rdate=new Date().toLocaleString();y.read=1;wr('ejp-msgs',M);toast('Reply sent.')}
+ else if(a==='um'){var s=$('um').value.trim();if(!s)return toast('Write a message first.');M.unshift({id:Date.now(),uid:me.id,name:me.name,email:me.email,text:s,date:new Date().toLocaleString(),read:0,reply:''});wr('ejp-msgs',M);toast('Message sent.')}
+ else if(a==='role'){var u=U.find(function(q){return q.id===i});if(u.role==='admin'&&v==='user'&&U.filter(function(q){return q.role==='admin'}).length<2){toast('There must be at least one administrator.');return render()}u.role=v;wr('ejp-users',U);toast('Role updated.');if(u.id===me.id)return render()}
+ else if(a==='du')return ask('Delete this user account?',function(){U=U.filter(function(q){return q.id!==i});wr('ejp-users',U);render();toast('User deleted.')});
+ else if(a==='sa'){var pw=$('np').value;if($('a1')&&$('a1').value.trim())me.name=$('a1').value.trim();if(pw){if(pw.length<6)return toast('Password must be at least 6 characters.');me.pw=await sha(pw)}wr('ejp-users',U);toast('Account saved.')}
+ else if(a==='ex')exp=exp?0:1;
+ else if(a==='rs')return ask('Reset site content and delete all messages? Users are kept.',function(){try{localStorage.removeItem('ejp-data');localStorage.removeItem('ejp-msgs')}catch(x){}D=JSON.parse(JSON.stringify(DEF));M=[];apply();render();toast('Reset complete.')});
+ render()}
+$('app').addEventListener('click',function(e){var b=e.target.closest('[data-a],[data-t]');if(!b||b.tagName==='SELECT')return;if(b.dataset.t){tab=b.dataset.t;exp=0;B.classList.remove('side');return render()}act(b)});
+$('app').addEventListener('change',function(e){if(e.target.tagName==='SELECT'&&e.target.dataset.a)act(e.target)});
+$('bg').onclick=function(){B.classList.toggle('side')};$('sbk').onclick=function(){B.classList.remove('side')};
+function route(){var on=location.hash==='#dashboard';if(on&&!me){history.replaceState(null,'','#home');openAuth();on=false}$('app').classList.toggle('open',on);B.style.overflow=on?'hidden':'';B.classList.remove('side');if(on)render()}
+addEventListener('hashchange',route);
+(async function(){await ready;try{var id=+(sessionStorage.getItem('ejp-s')||localStorage.getItem('ejp-s'));me=U.find(function(u){return u.id===id})||null}catch(e){}apply();nav();route()})();
+})();
+</script>
+</body>
+</html>
